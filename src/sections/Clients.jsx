@@ -3,6 +3,7 @@ import { ShieldCheck } from 'lucide-react';
 
 const clients = [
   // Recently added clients (shown first)
+  { name: 'Khyati Industries Pvt. Ltd.', logo: '/clients/khyati.png' },
   { name: 'Tiki Tar Industries', logo: '/clients/tiki-tar.png' },
   { name: 'Bitumag', logo: '/clients/bitumag.png' },
   { name: 'India Pesticides', logo: '/clients/india-pesticides.png' },
@@ -74,6 +75,7 @@ function ClientCard({ client }) {
         />
       </div>
       <div
+        className="client-name-bar"
         style={{
           padding: '10px 12px',
           borderTop: '1px solid #f0efeb',
@@ -82,6 +84,7 @@ function ClientCard({ client }) {
         }}
       >
         <span
+          className="client-name-text"
           style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: '12.5px',

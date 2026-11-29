@@ -85,12 +85,23 @@ html, body {
     padding: 18px 14px !important;
   }
   .clients-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
   }
   .client-logo-box {
-    height: 76px !important;
-    padding: 10px 12px !important;
+    height: 60px !important;
+    padding: 6px 8px !important;
+  }
+  .client-name-bar {
+    padding: 6px 6px !important;
+  }
+  .client-name-text {
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .about-plant-img {
     height: 220px !important;
@@ -104,7 +115,7 @@ html, body {
   .mobile-show-toggle {
     display: flex !important;
   }
-  .clients-collapsed > *:nth-child(n+9) {
+  .clients-collapsed > *:nth-child(n+10) {
     display: none !important;
   }
   .products-collapsed > *:nth-child(n+5) {
