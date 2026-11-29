@@ -125,9 +125,18 @@ export default function Footer() {
               color: 'rgba(255,255,255,0.65)',
               fontFamily: "'Inter', sans-serif",
               lineHeight: '1.7',
-              marginBottom: '24px',
+              marginBottom: '14px',
             }}>
               Dedicated mineral processing facility supplying consistent quality industrial mineral powders and granules across India.
+            </p>
+            <p style={{
+              fontSize: '12px',
+              color: 'rgba(255,255,255,0.8)',
+              fontFamily: "'Inter', sans-serif",
+              lineHeight: '1.6',
+              marginBottom: '20px',
+            }}>
+              <strong style={{ color: '#F28C16' }}>Group Firms:</strong> {COMPANY_INFO.groupFirms.join(' • ')}
             </p>
             <a
               href={`mailto:${COMPANY_INFO.email}`}
@@ -211,10 +220,10 @@ export default function Footer() {
                 <Phone size={18} color="#F28C16" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
                   <a href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`} style={{ fontSize: '13px', color: 'rgba(255,255,255,0.85)', fontFamily: "'Inter', sans-serif", textDecoration: 'none', display: 'block' }}>
-                    {COMPANY_INFO.phone}
+                    {COMPANY_INFO.contact1Name}: {COMPANY_INFO.phone}
                   </a>
-                  <a href={`tel:${COMPANY_INFO.phone2.replace(/\s+/g, '')}`} style={{ fontSize: '13px', color: 'rgba(255,255,255,0.85)', fontFamily: "'Inter', sans-serif", textDecoration: 'none', display: 'block', marginTop: '2px' }}>
-                    {COMPANY_INFO.phone2}
+                  <a href={`tel:${COMPANY_INFO.phone2.replace(/\s+/g, '')}`} style={{ fontSize: '13px', color: 'rgba(255,255,255,0.85)', fontFamily: "'Inter', sans-serif", textDecoration: 'none', display: 'block', marginTop: '4px' }}>
+                    {COMPANY_INFO.contact2Name}: {COMPANY_INFO.phone2}
                   </a>
                 </div>
               </div>

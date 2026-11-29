@@ -76,7 +76,7 @@ export default function About() {
                   fontFamily: "'Inter', sans-serif",
                 }}
               >
-                Navkar Industries, established in 2009 as part of the Asmita Group of Companies, is a premier manufacturer and supplier of non-metallic industrial minerals. With over 17 years of specialized expertise in mining and mineral processing, we deliver trusted quality to leading enterprises across India.
+                Navkar Industries, established in 2009, is a premier manufacturer and supplier of non-metallic industrial minerals, operating alongside our group firms <strong style={{ color: '#17366A' }}>Adinath Industries, Navkar Industries, Asmita Microns, and Arham Industries</strong>. With over 17 years of specialized expertise in mining and mineral processing, we deliver trusted quality to leading enterprises across India.
               </p>
               <p
                 style={{

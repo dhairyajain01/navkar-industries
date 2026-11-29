@@ -97,6 +97,11 @@ export default function Contact() {
               </p>
             </div>
 
+            <div style={{ marginBottom: '16px' }}>
+              <span style={{ fontSize: '11px', fontWeight: '700', color: '#17366A', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', fontFamily: "'Inter', sans-serif", marginBottom: '6px' }}>Group Firms</span>
+              <p style={{ fontSize: '13px', color: '#55565A', fontWeight: '600', lineHeight: '1.6', fontFamily: "'Inter', sans-serif", margin: 0 }}>{COMPANY_INFO.groupFirms.join(' • ')}</p>
+            </div>
+
             <div style={{
               marginTop: 'auto',
               paddingTop: '16px',
@@ -173,7 +178,7 @@ export default function Contact() {
                     display: 'block',
                   }}
                 >
-                  {COMPANY_INFO.phone}
+                  {COMPANY_INFO.contact1Name} — {COMPANY_INFO.phone}
                 </a>
                 <a
                   href={`tel:${COMPANY_INFO.phone2.replace(/\s+/g, '')}`}
@@ -187,7 +192,7 @@ export default function Contact() {
                     marginTop: '2px',
                   }}
                 >
-                  {COMPANY_INFO.phone2}
+                  {COMPANY_INFO.contact2Name} — {COMPANY_INFO.phone2}
                 </a>
               </div>
 

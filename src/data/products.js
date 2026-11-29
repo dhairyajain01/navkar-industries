@@ -40,10 +40,17 @@ export function buildWhatsAppLink(productName) {
 
 export const COMPANY_INFO = {
   name: "Navkar Industries",
-  parentGroup: "Asmita Group of Companies",
+  groupFirms: [
+    "Adinath Industries",
+    "Navkar Industries",
+    "Asmita Microns",
+    "Arham Industries",
+  ],
   tagline: "Industrial Minerals Manufacturer & Supplier",
   address: "185 J Block, Hiran Magri Sector-14, Goverdhan Vilas, Udaipur, Rajasthan - 313002",
+  contact1Name: "Mr. Piyush Jain",
   phone: "+91 9001993582",
+  contact2Name: "Mr. Rajesh Jain",
   phone2: "+91 9001993583",
   email: "navkarindustries08@gmail.com",
 };
