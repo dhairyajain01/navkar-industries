@@ -74,6 +74,7 @@ export default function Infrastructure() {
 
         {/* Tiles grid */}
         <div
+          className="infra-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
@@ -83,6 +84,7 @@ export default function Infrastructure() {
           {tiles.map(({ Icon, heading, text }, i) => (
             <div
               key={i}
+              className="infra-card"
               style={{
                 backgroundColor: '#ffffff',
                 border: '1px solid #e8e8e8',

@@ -169,6 +169,7 @@ export default function About() {
               <img
                 src="/plant-conveyors.jpg"
                 alt="Navkar Industries manufacturing facility"
+                className="about-plant-img"
                 style={{
                   width: '100%',
                   height: '340px',

@@ -57,10 +57,11 @@ export default function Manufacturing() {
         </div>
 
         {/* Alternating blocks */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '72px' }}>
+        <div className="mfg-blocks" style={{ display: 'flex', flexDirection: 'column', gap: '72px' }}>
           {blocks.map((block, i) => (
             <div
               key={i}
+              className="mfg-block"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',

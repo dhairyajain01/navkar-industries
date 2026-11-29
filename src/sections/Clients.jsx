@@ -51,6 +51,7 @@ function ClientCard({ client }) {
       }}
     >
       <div
+        className="client-logo-box"
         style={{
           height: '128px',
           padding: '18px 20px',
@@ -96,11 +97,13 @@ function ClientCard({ client }) {
 }
 
 export default function Clients() {
+  const [showAllMobile, setShowAllMobile] = useState(false);
+
   return (
     <section id="clients" style={{ backgroundColor: '#ffffff', padding: '80px 0' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
         {/* Section Header */}
-        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+        <div className="section-header-compact" style={{ textAlign: 'center', marginBottom: '48px' }}>
           <p
             style={{
               color: '#F28C16',
@@ -143,6 +146,7 @@ export default function Clients() {
 
         {/* Client logo wall */}
         <div
+          className={`clients-grid${showAllMobile ? '' : ' clients-collapsed'}`}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
@@ -153,6 +157,27 @@ export default function Clients() {
           {clients.map((client) => (
             <ClientCard key={client.name} client={client} />
           ))}
+        </div>
+
+        {/* Mobile Show All / Less toggle */}
+        <div className="mobile-show-toggle" style={{ justifyContent: 'center', marginTop: '20px' }}>
+          <button
+            type="button"
+            onClick={() => setShowAllMobile((v) => !v)}
+            style={{
+              backgroundColor: '#ffffff',
+              color: '#17366A',
+              border: '1.5px solid #17366A',
+              borderRadius: '3px',
+              padding: '10px 22px',
+              fontSize: '13.5px',
+              fontWeight: 700,
+              fontFamily: "'Inter', sans-serif",
+              cursor: 'pointer',
+            }}
+          >
+            {showAllMobile ? 'Show Fewer Clients' : `View All ${clients.length} Clients`}
+          </button>
         </div>
 
         <p

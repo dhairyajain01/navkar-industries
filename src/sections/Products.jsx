@@ -452,6 +452,7 @@ function ProductCard({ product, onOpenModal }) {
 export default function Products() {
   // Modal state: for viewing full technical datasheet in popup
   const [modalProduct, setModalProduct] = useState(null);
+  const [showAllMobile, setShowAllMobile] = useState(false);
 
   return (
     <section
@@ -466,7 +467,7 @@ export default function Products() {
         }}
       >
         {/* Section header */}
-        <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+        <div className="section-header-compact" style={{ textAlign: 'center', marginBottom: '56px' }}>
           <p
             style={{
               color: '#F28C16',
@@ -509,6 +510,7 @@ export default function Products() {
 
         {/* Product grid with alignItems: start to prevent neighboring cards from stretching */}
         <div
+          className={showAllMobile ? '' : 'products-collapsed'}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
@@ -523,6 +525,27 @@ export default function Products() {
               onOpenModal={(prod) => setModalProduct(prod)}
             />
           ))}
+        </div>
+
+        {/* Mobile Show All / Less toggle */}
+        <div className="mobile-show-toggle" style={{ justifyContent: 'center', marginTop: '20px' }}>
+          <button
+            type="button"
+            onClick={() => setShowAllMobile((v) => !v)}
+            style={{
+              backgroundColor: '#17366A',
+              color: '#ffffff',
+              border: 'none',
+              borderRadius: '3px',
+              padding: '11px 24px',
+              fontSize: '13.5px',
+              fontWeight: 600,
+              fontFamily: "'Inter', sans-serif",
+              cursor: 'pointer',
+            }}
+          >
+            {showAllMobile ? 'Show Fewer Products' : `View All ${products.length} Products (${products.length - 4} more)`}
+          </button>
         </div>
       </div>
 
