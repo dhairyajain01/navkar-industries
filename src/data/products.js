@@ -1,0 +1,160 @@
+export const WHATSAPP_NUMBER = "919001993582";
+
+// Polite greeting / introduction message (no specific requirement).
+export function buildWhatsAppGreetingLink() {
+  const message = [
+    "Dear Navkar Industries Team,",
+    "",
+    "Greetings of the day. I came across your website and would like to connect with you to know more about Navkar Industries and your range of industrial minerals.",
+    "",
+    "Thanks & Regards,",
+    "Name: ",
+    "Company: ",
+  ].join("\n");
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+// Builds a professionally formatted, ready-to-send WhatsApp message.
+// Pass a product name to pre-fill the product line; otherwise it is left for the sender to complete.
+export function buildWhatsAppLink(productName) {
+  const message = [
+    "Dear Navkar Industries Team,",
+    "",
+    "Greetings. I would like to discuss our requirement for industrial minerals and request your product details and commercial terms.",
+    "",
+    "*Requirement Details*",
+    `Product: ${productName || ""}`,
+    "Grade / Mesh Size: ",
+    "Required Quantity (MT): ",
+    "Delivery Location: ",
+    "",
+    "Kindly share the specifications, packaging options and applicable pricing at your earliest convenience.",
+    "",
+    "Thanks & Regards,",
+    "Name: ",
+    "Company: ",
+    "Contact Number: ",
+  ].join("\n");
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export const COMPANY_INFO = {
+  name: "Navkar Industries",
+  parentGroup: "Asmita Group of Companies",
+  tagline: "Industrial Minerals Manufacturer & Supplier",
+  address: "185 J Block, Hiran Magri Sector-14, Goverdhan Vilas, Udaipur, Rajasthan - 313002",
+  phone: "+91 9001993582",
+  phone2: "+91 9001993583",
+  email: "navkarindustries08@gmail.com",
+};
+
+export const products = [
+  {
+    id: 1,
+    name: "Soapstone Powder",
+    slug: "soapstone-powder",
+    form: "Fine Mineral Powder",
+    primaryIndustries: "Ceramics, Paint, Paper, Rubber & Plastics",
+    packaging: "Standard 25kg / 50kg HDPE Bags & Jumbo Bags",
+    specNote: "Fineness & grade specifications provided upon request to match buyer process requirements.",
+    shortDescription: "Fine industrial talc-bearing mineral powder for ceramics, paper and coating applications.",
+    description: "Soapstone powder is a soft, naturally occurring mineral known for its high talc content and excellent whiteness. It is widely used across ceramics, paint, rubber, and paper industries for its smooth texture and chemical inertness. Our soapstone powder is processed at our own manufacturing facility to ensure consistent quality.",
+    image: "/minerals/soapstone-powder.jpg",
+  },
+  {
+    id: 2,
+    name: "Dolomite Powder",
+    slug: "dolomite-powder",
+    form: "Finely Ground Carbonate Powder",
+    primaryIndustries: "Construction, Agriculture, Steel, Glass & Ceramics",
+    packaging: "Standard 25kg / 50kg HDPE Bags & Bulk Dispatch",
+    specNote: "Particle sizing and purity parameters available on request for specific industrial uses.",
+    shortDescription: "High-quality calcium magnesium carbonate powder for construction, agriculture and steel industries.",
+    description: "Dolomite powder is a double carbonate mineral composed of calcium and magnesium carbonate. It is used extensively in construction, agriculture as a soil conditioner, and in the steel and glass industries. We supply finely ground dolomite powder processed from quality raw material.",
+    image: "/minerals/dolomite-powder.jpg",
+  },
+  {
+    id: 3,
+    name: "Calcite Powder",
+    slug: "calcite-powder",
+    form: "High-Brightness Calcium Carbonate Powder",
+    primaryIndustries: "Paints, Plastics, Masterbatches, Rubber & Adhesives",
+    packaging: "Standard 25kg / 50kg HDPE Bags & Jumbo Bags",
+    specNote: "Micronized grades and whiteness indices supplied per customer formulation standards.",
+    shortDescription: "Premium calcium carbonate powder used in paints, plastics, rubber and paper manufacturing.",
+    description: "Calcite powder is derived from naturally occurring calcium carbonate and is prized for its high brightness and fine particle size. It serves as an essential filler and extender in paints, adhesives, rubber compounds, and paper. Our calcite is processed for high whiteness and consistent fineness.",
+    image: "/minerals/calcite-powder.jpg",
+  },
+  {
+    id: 4,
+    name: "Quartz Powder",
+    slug: "quartz-powder",
+    form: "Finely Milled Silica Powder",
+    primaryIndustries: "Glass, Ceramics, Refractories & Specialty Coatings",
+    packaging: "Standard 25kg / 50kg Bags & Bulk Liners",
+    specNote: "Custom grinding fineness available upon technical request.",
+    shortDescription: "Finely ground silicon dioxide powder used in glass, ceramics and construction applications.",
+    description: "Quartz powder is produced by grinding high-purity quartz rock into a fine white powder. It is a critical raw material in the manufacture of glass, ceramics, refractories, and specialty coatings. Our quartz powder is processed to meet industrial-grade requirements.",
+    image: "/minerals/quartz-powder.jpg",
+  },
+  {
+    id: 5,
+    name: "Quartz Granules",
+    slug: "quartz-granules",
+    form: "Graded Quartz Granules / Particles",
+    primaryIndustries: "Water Filtration, Foundry Moulds, Floor Coatings & Construction",
+    packaging: "Standard 50kg Bags & 1 MT Jumbo Bags",
+    specNote: "Graded sieve fractions available to buyer technical requirements.",
+    shortDescription: "Coarse-grade quartz particles for water filtration, foundry and construction uses.",
+    description: "Quartz granules are coarser-grade quartz particles produced from natural quartz rock. They are used in water filtration systems, foundry applications, floor coatings and construction industry. Available in various particle sizes to suit different industrial requirements.",
+    image: "/minerals/quartz-granules.jpg",
+  },
+  {
+    id: 6,
+    name: "Grey Mineral",
+    slug: "grey-mineral",
+    form: "Natural Grey-Tone Mineral Powder",
+    primaryIndustries: "Industrial Fillers, Binding Agents & Construction Products",
+    packaging: "Standard 50kg HDPE Bags & Customized Packaging",
+    specNote: "Batch analysis reports provided with industrial supply orders.",
+    shortDescription: "Naturally occurring grey-tone industrial mineral powder for a range of manufacturing applications.",
+    description: "Grey mineral is a naturally occurring mineral with distinctive grey colouration, used as a raw material and filler in various industrial manufacturing processes. It offers good binding properties and is supplied in powder form processed at our facility.",
+    image: "/minerals/grey-mineral.jpg",
+  },
+  {
+    id: 7,
+    name: "Black Mineral",
+    slug: "black-mineral",
+    form: "Processed Black Mineral Powder",
+    primaryIndustries: "Specialty Manufacturing, Industrial Coatings & Formulations",
+    packaging: "Standard 25kg / 50kg Bags",
+    specNote: "Physical and technical details supplied per application evaluation.",
+    shortDescription: "Fine black mineral powder for industrial and manufacturing applications.",
+    description: "Black mineral is a dark-coloured industrial mineral processed into powder for use in manufacturing and industrial applications. Its distinct colouration and mineral properties make it suitable for specific industrial formulations and processes.",
+    image: "/minerals/black-mineral.jpg",
+  },
+  {
+    id: 8,
+    name: "Black Silica Sand",
+    slug: "black-silica-sand",
+    form: "Dark Granular Silica Sand",
+    primaryIndustries: "Foundry Casting, Abrasive Blasting & Construction Aggregates",
+    packaging: "Standard 50kg Bags & Bulk Truckload Dispatch",
+    specNote: "Particle distribution curves provided upon commercial order or technical request.",
+    shortDescription: "Silica-rich dark sand for foundry, construction and abrasive applications.",
+    description: "Black silica sand is a naturally occurring dark-coloured sand with high silica content. It is used in foundry casting, construction, abrasive blasting and landscaping applications. We supply black silica sand processed from quality natural deposits.",
+    image: "/minerals/black-silica-sand.jpg",
+  },
+  {
+    id: 9,
+    name: "Dolomite Granules",
+    slug: "dolomite-granules",
+    form: "Granular Dolomite Particles",
+    primaryIndustries: "Agricultural Conditioning, Construction Aggregates & Flooring",
+    packaging: "Standard 50kg Bags & Jumbo Bags",
+    specNote: "Custom granule sizing supplied for commercial farming & building contracts.",
+    shortDescription: "Coarser-grade dolomite particles for construction, agricultural and industrial use.",
+    description: "Dolomite granules are a coarser form of processed dolomite, used in construction aggregates, agricultural soil treatment and industrial processes where larger particle size is required. Supplied in consistent grades from our manufacturing unit.",
+    image: "/minerals/dolomite-granules.jpg",
+  },
+];
