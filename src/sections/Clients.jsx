@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 
 const clients = [
