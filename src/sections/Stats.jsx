@@ -35,37 +35,38 @@ const stats = [
 
 function CountUp({ target, suffix }) {
   const ref = useRef(null);
-  const [count, setCount] = useState(() => {
-    if (
-      typeof window !== 'undefined' &&
-      (typeof IntersectionObserver === 'undefined' ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    ) {
-      return target;
-    }
-    return 0;
-  });
+  const startedRef = useRef(false);
+  const prefersStatic =
+    typeof window !== 'undefined' &&
+    (typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [count, setCount] = useState(prefersStatic ? target : 0);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || count === target) return;
+    if (!el || prefersStatic || startedRef.current) return;
 
     let rafId;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting || startedRef.current) return;
+        startedRef.current = true;
         observer.unobserve(el);
-        const duration = 1100;
+        const duration = 900;
         const start = performance.now();
         const tick = (now) => {
           const t = Math.min(1, (now - start) / duration);
           const eased = 1 - Math.pow(1 - t, 3);
           setCount(Math.round(eased * target));
-          if (t < 1) rafId = requestAnimationFrame(tick);
+          if (t < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            setCount(target);
+          }
         };
         rafId = requestAnimationFrame(tick);
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
     observer.observe(el);
@@ -73,7 +74,7 @@ function CountUp({ target, suffix }) {
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [target, count]);
+  }, [target, prefersStatic]);
 
   return (
     <span ref={ref} style={{ fontVariantNumeric: 'tabular-nums', display: 'inline-block' }}>
