@@ -224,13 +224,50 @@ html, body {
   transform: scale(1.03);
 }
 
+@keyframes routeFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes hubPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.15;
+  }
+}
+
+.presence-route-flow {
+  animation: routeFlow 2.4s linear infinite;
+}
+
+.presence-hub-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hubPulse 2.6s ease-in-out infinite;
+}
+
+.nav-link-formal.is-active {
+  color: #17366A !important;
+}
+
+.nav-link-formal.is-active::after {
+  transform: scaleX(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-fade-1,
   .hero-fade-2,
   .hero-fade-3,
   .hero-fade-4,
   .modal-backdrop-in,
-  .modal-card-in {
+  .modal-card-in,
+  .presence-route-flow,
+  .presence-hub-ring {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

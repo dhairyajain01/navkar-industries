@@ -1,32 +1,87 @@
+import { useEffect, useRef, useState } from 'react';
 import { Layers, TrendingUp, Users, Factory } from 'lucide-react';
 import Reveal from '../components/Reveal';
 
 const stats = [
   {
     icon: Layers,
-    value: '17 Years',
+    target: 17,
+    suffix: ' Years',
     label: 'Industry Experience',
     note: 'Established in 2009 in non-metallic minerals',
   },
   {
     icon: TrendingUp,
-    value: '25,000 MT',
+    target: 25000,
+    suffix: ' MT',
     label: 'Monthly Dispatch Volume',
     note: 'Continuous bulk supply capacity across India',
   },
   {
     icon: Users,
-    value: '200+ Companies',
+    target: 200,
+    suffix: '+ Companies',
     label: 'Corporate Clients Served',
     note: 'Supplying premier national & multinational brands',
   },
   {
     icon: Factory,
-    value: '20+ Units',
+    target: 20,
+    suffix: '+ Units',
     label: 'Mines & Processing Facilities',
     note: 'Integrated automated processing plants & warehouses',
   },
 ];
+
+function CountUp({ target, suffix }) {
+  const ref = useRef(null);
+  const [count, setCount] = useState(() => {
+    if (
+      typeof window !== 'undefined' &&
+      (typeof IntersectionObserver === 'undefined' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
+      return target;
+    }
+    return 0;
+  });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || count === target) return;
+
+    let rafId;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(el);
+        const duration = 1100;
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          setCount(Math.round(eased * target));
+          if (t < 1) rafId = requestAnimationFrame(tick);
+        };
+        rafId = requestAnimationFrame(tick);
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [target, count]);
+
+  return (
+    <span ref={ref}>
+      {count.toLocaleString('en-IN')}
+      {suffix}
+    </span>
+  );
+}
 
 export default function Stats() {
   return (
@@ -60,7 +115,7 @@ export default function Stats() {
 
         {/* Stat blocks */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map(({ icon: Icon, value, label, note }, i) => (
+          {stats.map(({ icon: Icon, target, suffix, label, note }, i) => (
             <Reveal key={label} delay={i * 70}>
               <div
                 className="relative flex flex-col items-center text-center p-8 h-full"
@@ -71,47 +126,47 @@ export default function Stats() {
                   transition: 'border-color 240ms ease, background-color 240ms ease',
                 }}
               >
-              {/* Top orange accent line */}
-              <div
-                className="absolute top-0 left-0 right-0"
-                style={{ height: '3px', backgroundColor: '#F28C16' }}
-              />
+                {/* Top orange accent line */}
+                <div
+                  className="absolute top-0 left-0 right-0"
+                  style={{ height: '3px', backgroundColor: '#F28C16' }}
+                />
 
-              {/* Icon */}
-              <div
-                className="mt-2 mb-5 w-12 h-12 flex items-center justify-center"
-                style={{
-                  backgroundColor: 'rgba(242,140,22,0.12)',
-                  borderRadius: '2px',
-                  border: '1px solid rgba(242,140,22,0.25)',
-                }}
-              >
-                <Icon size={24} color="#F28C16" strokeWidth={1.75} />
-              </div>
+                {/* Icon */}
+                <div
+                  className="mt-2 mb-5 w-12 h-12 flex items-center justify-center"
+                  style={{
+                    backgroundColor: 'rgba(242,140,22,0.12)',
+                    borderRadius: '2px',
+                    border: '1px solid rgba(242,140,22,0.25)',
+                  }}
+                >
+                  <Icon size={24} color="#F28C16" strokeWidth={1.75} />
+                </div>
 
-              {/* Value */}
-              <p
-                className="text-2xl md:text-3xl font-extrabold mb-2 leading-none"
-                style={{ color: '#ffffff', fontFamily: "'Manrope', sans-serif" }}
-              >
-                {value}
-              </p>
+                {/* Value */}
+                <p
+                  className="text-2xl md:text-3xl font-extrabold mb-2 leading-none"
+                  style={{ color: '#ffffff', fontFamily: "'Manrope', sans-serif" }}
+                >
+                  <CountUp target={target} suffix={suffix} />
+                </p>
 
-              {/* Label */}
-              <p
-                className="text-sm font-semibold mb-1"
-                style={{ color: '#F28C16', fontFamily: "'Manrope', sans-serif" }}
-              >
-                {label}
-              </p>
+                {/* Label */}
+                <p
+                  className="text-sm font-semibold mb-1"
+                  style={{ color: '#F28C16', fontFamily: "'Manrope', sans-serif" }}
+                >
+                  {label}
+                </p>
 
-              {/* Note */}
-              <p
-                className="text-xs"
-                style={{ color: 'rgba(255,255,255,0.6)', fontFamily: "'Inter', sans-serif" }}
-              >
-                {note}
-              </p>
+                {/* Note */}
+                <p
+                  className="text-xs"
+                  style={{ color: 'rgba(255,255,255,0.6)', fontFamily: "'Inter', sans-serif" }}
+                >
+                  {note}
+                </p>
               </div>
             </Reveal>
           ))}

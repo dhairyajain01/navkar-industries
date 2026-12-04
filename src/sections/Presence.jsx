@@ -140,16 +140,17 @@ export default function Presence() {
 
               {/* Connecting supply lines */}
               <path
+                className="presence-route-flow"
                 d="M 170 190 L 150 90 M 170 190 L 200 130 M 170 190 L 120 160 M 170 190 L 220 190 M 170 190 L 100 220 M 170 190 L 260 230 M 170 190 L 190 300"
                 stroke="#F28C16"
-                strokeWidth="1.2"
-                strokeDasharray="3 3"
-                opacity="0.6"
+                strokeWidth="1.4"
+                strokeDasharray="4 4"
+                opacity="0.75"
               />
 
               {/* Central manufacturing hub marker */}
               <circle cx="170" cy="190" r="7" fill="#F28C16" />
-              <circle cx="170" cy="190" r="12" fill="none" stroke="#F28C16" strokeWidth="1.5" opacity="0.6" />
+              <circle className="presence-hub-ring" cx="170" cy="190" r="13" fill="none" stroke="#F28C16" strokeWidth="1.5" opacity="0.6" />
 
               {/* Distribution markers */}
               {[

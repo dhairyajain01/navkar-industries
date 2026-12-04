@@ -454,10 +454,28 @@ function ProductCard({ product, onOpenModal }) {
   );
 }
 
+const INDUSTRY_FILTERS = [
+  { key: 'all', label: 'All Minerals', match: [] },
+  { key: 'paints', label: 'Paints & Coatings', match: ['Paint', 'Coatings'] },
+  { key: 'ceramics', label: 'Ceramics & Glass', match: ['Ceramics', 'Glass'] },
+  { key: 'plastics', label: 'Plastics & Rubber', match: ['Plastics', 'Rubber', 'Masterbatches'] },
+  { key: 'construction', label: 'Construction & Foundry', match: ['Construction', 'Foundry', 'Steel'] },
+  { key: 'agri', label: 'Agriculture & Filtration', match: ['Agriculture', 'Agricultural', 'Water Filtration'] },
+];
+
 export default function Products() {
   // Modal state: for viewing full technical datasheet in popup
   const [modalProduct, setModalProduct] = useState(null);
   const [showAllMobile, setShowAllMobile] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const currentFilter = INDUSTRY_FILTERS.find((f) => f.key === activeFilter) || INDUSTRY_FILTERS[0];
+  const filteredProducts =
+    activeFilter === 'all'
+      ? products
+      : products.filter((p) =>
+          currentFilter.match.some((kw) => p.primaryIndustries.toLowerCase().includes(kw.toLowerCase()))
+        );
 
   return (
     <section
@@ -513,9 +531,52 @@ export default function Products() {
           </p>
         </Reveal>
 
-        {/* Product grid with alignItems: start to prevent neighboring cards from stretching */}
+        {/* Industry Application Filter Tabs */}
         <div
-          className={showAllMobile ? '' : 'products-collapsed'}
+          role="tablist"
+          aria-label="Filter minerals by target industry"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: '8px',
+            marginBottom: '32px',
+          }}
+        >
+          {INDUSTRY_FILTERS.map((f) => {
+            const selected = activeFilter === f.key;
+            return (
+              <button
+                key={f.key}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => {
+                  setActiveFilter(f.key);
+                  setShowAllMobile(false);
+                }}
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: '2px',
+                  fontSize: '12.5px',
+                  fontWeight: 600,
+                  fontFamily: "'Inter', sans-serif",
+                  cursor: 'pointer',
+                  border: `1px solid ${selected ? '#17366A' : '#dcdad3'}`,
+                  backgroundColor: selected ? '#17366A' : '#ffffff',
+                  color: selected ? '#ffffff' : '#55565A',
+                  transition: 'all 180ms ease',
+                }}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Product grid */}
+        <div
+          className={showAllMobile || activeFilter !== 'all' ? '' : 'products-collapsed'}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
@@ -523,7 +584,7 @@ export default function Products() {
             alignItems: 'stretch', // all cards compact and equal height
           }}
         >
-          {products.map((product) => (
+          {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
@@ -532,26 +593,28 @@ export default function Products() {
           ))}
         </div>
 
-        {/* Mobile Show All / Less toggle */}
-        <div className="mobile-show-toggle" style={{ justifyContent: 'center', marginTop: '20px' }}>
-          <button
-            type="button"
-            onClick={() => setShowAllMobile((v) => !v)}
-            style={{
-              backgroundColor: '#17366A',
-              color: '#ffffff',
-              border: 'none',
-              borderRadius: '3px',
-              padding: '11px 24px',
-              fontSize: '13.5px',
-              fontWeight: 600,
-              fontFamily: "'Inter', sans-serif",
-              cursor: 'pointer',
-            }}
-          >
-            {showAllMobile ? 'Show Fewer Products' : `View All ${products.length} Products (${products.length - 4} more)`}
-          </button>
-        </div>
+        {/* Mobile Show All / Less toggle (only when showing All Minerals) */}
+        {activeFilter === 'all' && (
+          <div className="mobile-show-toggle" style={{ justifyContent: 'center', marginTop: '20px' }}>
+            <button
+              type="button"
+              onClick={() => setShowAllMobile((v) => !v)}
+              style={{
+                backgroundColor: '#17366A',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '3px',
+                padding: '11px 24px',
+                fontSize: '13.5px',
+                fontWeight: 600,
+                fontFamily: "'Inter', sans-serif",
+                cursor: 'pointer',
+              }}
+            >
+              {showAllMobile ? 'Show Fewer Products' : `View All ${products.length} Products (${products.length - 4} more)`}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Full Technical Datasheet Modal */}

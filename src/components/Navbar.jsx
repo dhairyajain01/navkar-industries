@@ -16,11 +16,27 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeId, setActiveId] = useState('#home');
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
+      const y = window.scrollY;
+      setScrolled(y > 10);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+
+      // Determine active section based on scroll position
+      let current = '#home';
+      for (const link of NAV_LINKS) {
+        const el = document.querySelector(link.href);
+        if (el && el.getBoundingClientRect().top <= 140) {
+          current = link.href;
+        }
+      }
+      setActiveId(current);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -117,17 +133,19 @@ export default function Navbar() {
           }}
           className="desktop-nav"
         >
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.href;
+            return (
             <a
               key={link.href}
               href={link.href}
-              className="nav-link-formal"
+              className={`nav-link-formal${isActive ? ' is-active' : ''}`}
               onClick={(e) => handleNavClick(e, link.href)}
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontSize: '15px',
                 fontWeight: 600,
-                color: '#55565A',
+                color: isActive ? '#17366A' : '#55565A',
                 textDecoration: 'none',
                 padding: '8px 14px',
                 borderRadius: '2px',
@@ -139,13 +157,14 @@ export default function Navbar() {
                 e.currentTarget.style.backgroundColor = '#f8f7f4';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.color = '#55565A';
+                e.currentTarget.style.color = isActive ? '#17366A' : '#55565A';
                 e.currentTarget.style.backgroundColor = 'transparent';
               }}
             >
               {link.label}
             </a>
-          ))}
+            );
+          })}
         </nav>
 
         {/* Mobile Hamburger */}
@@ -254,6 +273,20 @@ export default function Navbar() {
           }
         }
       `}</style>
+      {/* Scroll progress indicator */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          left: 0,
+          bottom: 0,
+          height: '2px',
+          width: `${scrollProgress}%`,
+          backgroundColor: '#F28C16',
+          transition: 'width 80ms linear',
+          pointerEvents: 'none',
+        }}
+      />
     </header>
   );
 }
