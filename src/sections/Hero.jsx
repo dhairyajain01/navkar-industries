@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
-const BG_IMAGE_URL = '/hero-plant.jpg';
+const BG_IMAGE_URL = '/hero-plant.webp';
 
 export default function Hero() {
   const [indicatorVisible, setIndicatorVisible] = useState(true);

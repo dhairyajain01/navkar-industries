@@ -66,7 +66,7 @@ export const products = [
     specNote: "Fineness & grade specifications provided upon request to match buyer process requirements.",
     shortDescription: "Fine industrial talc-bearing mineral powder for ceramics, paper and coating applications.",
     description: "Soapstone powder is a soft, naturally occurring mineral known for its high talc content and excellent whiteness. It is widely used across ceramics, paint, rubber, and paper industries for its smooth texture and chemical inertness. Our soapstone powder is processed at our own manufacturing facility to ensure consistent quality.",
-    image: "/minerals/soapstone-powder.jpg",
+    image: "/minerals/soapstone-powder.webp",
   },
   {
     id: 2,
@@ -78,7 +78,7 @@ export const products = [
     specNote: "Particle sizing and purity parameters available on request for specific industrial uses.",
     shortDescription: "High-quality calcium magnesium carbonate powder for construction, agriculture and steel industries.",
     description: "Dolomite powder is a double carbonate mineral composed of calcium and magnesium carbonate. It is used extensively in construction, agriculture as a soil conditioner, and in the steel and glass industries. We supply finely ground dolomite powder processed from quality raw material.",
-    image: "/minerals/dolomite-powder.jpg",
+    image: "/minerals/dolomite-powder.webp",
   },
   {
     id: 3,
@@ -90,7 +90,7 @@ export const products = [
     specNote: "Micronized grades and whiteness indices supplied per customer formulation standards.",
     shortDescription: "Premium calcium carbonate powder used in paints, plastics, rubber and paper manufacturing.",
     description: "Calcite powder is derived from naturally occurring calcium carbonate and is prized for its high brightness and fine particle size. It serves as an essential filler and extender in paints, adhesives, rubber compounds, and paper. Our calcite is processed for high whiteness and consistent fineness.",
-    image: "/minerals/calcite-powder.jpg",
+    image: "/minerals/calcite-powder.webp",
   },
   {
     id: 4,
@@ -102,7 +102,7 @@ export const products = [
     specNote: "Custom grinding fineness available upon technical request.",
     shortDescription: "Finely ground silicon dioxide powder used in glass, ceramics and construction applications.",
     description: "Quartz powder is produced by grinding high-purity quartz rock into a fine white powder. It is a critical raw material in the manufacture of glass, ceramics, refractories, and specialty coatings. Our quartz powder is processed to meet industrial-grade requirements.",
-    image: "/minerals/quartz-powder.jpg",
+    image: "/minerals/quartz-powder.webp",
   },
   {
     id: 5,
@@ -114,7 +114,7 @@ export const products = [
     specNote: "Graded sieve fractions available to buyer technical requirements.",
     shortDescription: "Coarse-grade quartz particles for water filtration, foundry and construction uses.",
     description: "Quartz granules are coarser-grade quartz particles produced from natural quartz rock. They are used in water filtration systems, foundry applications, floor coatings and construction industry. Available in various particle sizes to suit different industrial requirements.",
-    image: "/minerals/quartz-granules.jpg",
+    image: "/minerals/quartz-granules.webp",
   },
   {
     id: 6,
@@ -126,7 +126,7 @@ export const products = [
     specNote: "Batch analysis reports provided with industrial supply orders.",
     shortDescription: "Naturally occurring grey-tone industrial mineral powder for a range of manufacturing applications.",
     description: "Grey mineral is a naturally occurring mineral with distinctive grey colouration, used as a raw material and filler in various industrial manufacturing processes. It offers good binding properties and is supplied in powder form processed at our facility.",
-    image: "/minerals/grey-mineral.jpg",
+    image: "/minerals/grey-mineral.webp",
   },
   {
     id: 7,
@@ -138,7 +138,7 @@ export const products = [
     specNote: "Physical and technical details supplied per application evaluation.",
     shortDescription: "Fine black mineral powder for industrial and manufacturing applications.",
     description: "Black mineral is a dark-coloured industrial mineral processed into powder for use in manufacturing and industrial applications. Its distinct colouration and mineral properties make it suitable for specific industrial formulations and processes.",
-    image: "/minerals/black-mineral.jpg",
+    image: "/minerals/black-mineral.webp",
   },
   {
     id: 8,
@@ -150,7 +150,7 @@ export const products = [
     specNote: "Particle distribution curves provided upon commercial order or technical request.",
     shortDescription: "Silica-rich dark sand for foundry, construction and abrasive applications.",
     description: "Black silica sand is a naturally occurring dark-coloured sand with high silica content. It is used in foundry casting, construction, abrasive blasting and landscaping applications. We supply black silica sand processed from quality natural deposits.",
-    image: "/minerals/black-silica-sand.jpg",
+    image: "/minerals/black-silica-sand.webp",
   },
   {
     id: 9,
@@ -162,6 +162,6 @@ export const products = [
     specNote: "Custom granule sizing supplied for commercial farming & building contracts.",
     shortDescription: "Coarser-grade dolomite particles for construction, agricultural and industrial use.",
     description: "Dolomite granules are a coarser form of processed dolomite, used in construction aggregates, agricultural soil treatment and industrial processes where larger particle size is required. Supplied in consistent grades from our manufacturing unit.",
-    image: "/minerals/dolomite-granules.jpg",
+    image: "/minerals/dolomite-granules.webp",
   },
 ];

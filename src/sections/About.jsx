@@ -167,7 +167,7 @@ export default function About() {
               }}
             >
               <img
-                src="/plant-conveyors.jpg"
+                src="/plant-conveyors.webp"
                 alt="Navkar Industries mineral crushing and conveyor processing plant in Udaipur, Rajasthan"
                 className="about-plant-img"
                 loading="lazy"

@@ -1,20 +1,20 @@
 const blocks = [
   {
-    image: '/hero-plant.jpg',
+    image: '/hero-plant.webp',
     alt: 'Industrial ball mill and cyclone separator grinding fine white mineral powder at Navkar Industries',
     heading: 'Mineral Grinding & Processing',
     text: 'Our manufacturing facility is equipped with industrial-grade grinding and milling equipment capable of processing raw mineral blocks into finely graded powders. The grinding process is carefully controlled to achieve the required fineness for each product.',
     imageLeft: true,
   },
   {
-    image: '/minerals/calcite-powder.jpg',
+    image: '/minerals/calcite-powder.webp',
     alt: 'High-brightness calcite mineral powder sample tested for fineness and whiteness quality',
     heading: 'In-Process Quality Monitoring',
     text: 'Quality checks are integrated at each stage of processing. Raw material selection, in-process checks and final product inspection form part of our standard operating procedure to ensure each batch meets industrial requirements.',
     imageLeft: false,
   },
   {
-    image: '/plant-sacks.jpg',
+    image: '/plant-sacks.webp',
     alt: 'Packaged industrial mineral powder HDPE sacks stacked inside Navkar Industries dispatch warehouse',
     heading: 'Packaging & Dispatch',
     text: 'Finished products are packed in industry-standard packaging suitable for safe transportation and storage. We coordinate dispatch logistics to ensure timely delivery to customers across India.',

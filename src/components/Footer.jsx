@@ -76,7 +76,7 @@ export default function Footer() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
               <img
-                src="/logo.jpg"
+                src="/logo.webp"
                 alt="Navkar Industries Official Logo"
                 loading="lazy"
                 decoding="async"

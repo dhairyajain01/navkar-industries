@@ -71,8 +71,9 @@ export default function Navbar() {
           }}
         >
           <img
-            src="/logo.jpg"
+            src="/logo.webp"
             alt="Navkar Industries Official Logo"
+            decoding="async"
             className="navbar-logo-img"
             style={{
               objectFit: 'contain',
