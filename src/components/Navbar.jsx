@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
+import { navigateTo } from '../utils/seo';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -58,10 +59,7 @@ export default function Navbar() {
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    navigateTo(href === '#home' ? '/' : `/${href}`);
   };
 
   return (

@@ -3,6 +3,7 @@ import { FileText, CheckCircle2, X } from 'lucide-react';
 import { products } from '../data/products';
 import WhatsAppChoice from '../components/WhatsAppChoice';
 import Reveal from '../components/Reveal';
+import { navigateTo } from '../utils/seo';
 
 function ProductModal({ product, onClose }) {
   useEffect(() => {
@@ -358,7 +359,16 @@ function ProductCard({ product, onOpenModal }) {
               margin: 0,
             }}
           >
-            {product.name}
+            <a
+              href={`/products/${product.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo(`/products/${product.slug}`);
+              }}
+              style={{ color: 'inherit', textDecoration: 'none' }}
+            >
+              {product.name}
+            </a>
           </h3>
           <span
             style={{
@@ -422,8 +432,8 @@ function ProductCard({ product, onOpenModal }) {
           </div>
         </div>
 
-        {/* Single all-in-one action: opens the full details popup */}
-        <div style={{ marginTop: 'auto' }}>
+        {/* Actions: Quick specs popup + crawlable dedicated product page link */}
+        <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <button
             type="button"
             onClick={() => onOpenModal(product)}
@@ -448,6 +458,25 @@ function ProductCard({ product, onOpenModal }) {
             <FileText size={15} color="#F28C16" />
             View Details &amp; Specifications
           </button>
+          <a
+            href={`/products/${product.slug}`}
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo(`/products/${product.slug}`);
+            }}
+            style={{
+              display: 'block',
+              textAlign: 'center',
+              fontSize: '12px',
+              fontWeight: 600,
+              color: '#08733D',
+              textDecoration: 'none',
+              fontFamily: "'Inter', sans-serif",
+              padding: '4px 0',
+            }}
+          >
+            Open {product.name} Page →
+          </a>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { MapPin, Phone, Mail, ChevronRight } from 'lucide-react'
-import { COMPANY_INFO } from '../data/products'
+import { COMPANY_INFO, products } from '../data/products'
 import WhatsAppChoice from './WhatsAppChoice'
+import { navigateTo } from '../utils/seo'
 
 const CURRENT_YEAR = 2026;
 
@@ -13,19 +14,8 @@ const quickLinks = [
   { label: 'Our Presence', href: '#presence' },
   { label: 'Milestones', href: '#milestones' },
   { label: 'Our Clients', href: '#clients' },
+  { label: 'Udaipur Plant', href: '/udaipur-manufacturing-plant' },
   { label: 'Contact', href: '#contact' },
-]
-
-const productNames = [
-  'Soapstone Powder',
-  'Dolomite Powder',
-  'Calcite Powder',
-  'Quartz Powder',
-  'Quartz Granules',
-  'Grey Mineral',
-  'Black Mineral',
-  'Black Silica Sand',
-  'Dolomite Granules',
 ]
 
 const headingStyle = {
@@ -56,10 +46,11 @@ const linkStyle = {
 export default function Footer() {
   const handleAnchorClick = (e, href) => {
     e.preventDefault();
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    if (href.startsWith('/')) {
+      navigateTo(href);
+      return;
     }
+    navigateTo(href === '#home' ? '/' : `/${href}`);
   };
 
   return (
@@ -191,17 +182,17 @@ export default function Footer() {
               flexDirection: 'column',
               gap: '10px',
             }}>
-              {productNames.map((name) => (
-                <li key={name}>
+              {products.map((product) => (
+                <li key={product.slug}>
                   <a
-                    href="#products"
-                    onClick={(e) => handleAnchorClick(e, '#products')}
+                    href={`/products/${product.slug}`}
+                    onClick={(e) => handleAnchorClick(e, `/products/${product.slug}`)}
                     style={linkStyle}
                     onMouseEnter={(e) => { e.currentTarget.style.color = '#F28C16' }}
                     onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255,255,255,0.72)' }}
                   >
                     <ChevronRight size={14} color="#F28C16" />
-                    {name}
+                    {product.name}
                   </a>
                 </li>
               ))}
