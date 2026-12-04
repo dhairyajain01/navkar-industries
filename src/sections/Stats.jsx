@@ -76,7 +76,7 @@ function CountUp({ target, suffix }) {
   }, [target, count]);
 
   return (
-    <span ref={ref}>
+    <span ref={ref} style={{ fontVariantNumeric: 'tabular-nums', display: 'inline-block' }}>
       {count.toLocaleString('en-IN')}
       {suffix}
     </span>
@@ -118,7 +118,7 @@ export default function Stats() {
           {stats.map(({ icon: Icon, target, suffix, label, note }, i) => (
             <Reveal key={label} delay={i * 70}>
               <div
-                className="relative flex flex-col items-center text-center p-8 h-full"
+                className="relative flex flex-col items-center text-center p-8 h-full stat-card-formal"
                 style={{
                   backgroundColor: 'rgba(255,255,255,0.04)',
                   border: '1px solid rgba(255,255,255,0.1)',

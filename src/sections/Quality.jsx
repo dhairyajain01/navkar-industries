@@ -1,3 +1,5 @@
+import Reveal from '../components/Reveal';
+
 const steps = [
   'Raw Material Inspection',
   'Grinding Process Control',
@@ -78,8 +80,8 @@ export default function Quality() {
             {steps.map((step, i) => {
               const isLast = i === steps.length - 1;
               return (
+                <Reveal key={i} delay={i * 65}>
                 <div
-                  key={i}
                   style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}
                 >
                   {/* Number + connector */}
@@ -151,6 +153,7 @@ export default function Quality() {
                     </p>
                   </div>
                 </div>
+                </Reveal>
               );
             })}
           </div>

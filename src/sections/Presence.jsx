@@ -1,4 +1,5 @@
 import { MapPin, Truck, Factory, ShieldCheck } from 'lucide-react';
+import Reveal from '../components/Reveal';
 
 const highlights = [
   {
@@ -193,37 +194,38 @@ export default function Presence() {
 
           {/* Reach highlights */}
           <div className="w-full lg:w-1/2 flex flex-col justify-between gap-4">
-            {highlights.map(({ icon: Icon, title, text }) => (
-              <div
-                key={title}
-                className="flex gap-4 items-start p-5 border"
-                style={{
-                  backgroundColor: '#ffffff',
-                  borderColor: '#e8e8e8',
-                  borderRadius: '3px',
-                }}
-              >
+            {highlights.map(({ icon: Icon, title, text }, idx) => (
+              <Reveal key={title} delay={idx * 65}>
                 <div
-                  className="flex-shrink-0 w-11 h-11 flex items-center justify-center"
+                  className="flex gap-4 items-start p-5 border card-hover-formal"
                   style={{
-                    backgroundColor: '#17366A',
-                    borderRadius: '2px',
+                    backgroundColor: '#ffffff',
+                    borderColor: '#e8e8e8',
+                    borderRadius: '3px',
                   }}
                 >
-                  <Icon size={20} color="#F28C16" strokeWidth={1.75} />
-                </div>
-                <div>
-                  <h3
-                    className="text-base font-bold mb-1"
-                    style={{ color: '#17366A', fontFamily: "'Manrope', sans-serif" }}
+                  <div
+                    className="flex-shrink-0 w-11 h-11 flex items-center justify-center"
+                    style={{
+                      backgroundColor: '#17366A',
+                      borderRadius: '2px',
+                    }}
                   >
-                    {title}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: '#55565A', fontFamily: "'Inter', sans-serif", margin: 0 }}>
-                    {text}
-                  </p>
+                    <Icon size={20} color="#F28C16" strokeWidth={1.75} />
+                  </div>
+                  <div>
+                    <h3
+                      className="text-base font-bold mb-1"
+                      style={{ color: '#17366A', fontFamily: "'Manrope', sans-serif" }}
+                    >
+                      {title}
+                    </h3>
+                    <p className="text-sm leading-relaxed" style={{ color: '#55565A', fontFamily: "'Inter', sans-serif", margin: 0 }}>
+                      {text}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

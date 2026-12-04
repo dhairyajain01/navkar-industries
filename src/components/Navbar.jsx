@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
@@ -16,17 +16,23 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeId, setActiveId] = useState('#home');
+  const progressRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 10);
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+    let ticking = false;
 
-      // Determine active section based on scroll position
+    const updateScroll = () => {
+      ticking = false;
+      const y = window.scrollY;
+      setScrolled((prev) => (prev !== (y > 10) ? y > 10 : prev));
+
+      if (progressRef.current) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+
       let current = '#home';
       for (const link of NAV_LINKS) {
         const el = document.querySelector(link.href);
@@ -34,9 +40,17 @@ export default function Navbar() {
           current = link.href;
         }
       }
-      setActiveId(current);
+      setActiveId((prev) => (prev !== current ? current : prev));
     };
-    handleScroll();
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -273,17 +287,19 @@ export default function Navbar() {
           }
         }
       `}</style>
-      {/* Scroll progress indicator */}
+      {/* Scroll progress indicator (GPU-composited scaleX, zero layout thrash) */}
       <div
+        ref={progressRef}
         aria-hidden="true"
         style={{
           position: 'absolute',
           left: 0,
+          right: 0,
           bottom: 0,
           height: '2px',
-          width: `${scrollProgress}%`,
           backgroundColor: '#F28C16',
-          transition: 'width 80ms linear',
+          transform: 'scaleX(0)',
+          transformOrigin: 'left center',
           pointerEvents: 'none',
         }}
       />
