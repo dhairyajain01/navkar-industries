@@ -144,7 +144,8 @@ function ProductModal({ product, onClose }) {
             >
               <img
                 src={product.image}
-                alt={product.name}
+                alt={`${product.name} — ${product.form} manufactured by Navkar Industries`}
+                decoding="async"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
@@ -307,9 +308,10 @@ function ProductCard({ product, onOpenModal }) {
         ) : (
           <img
             src={product.image}
-            alt={product.name}
+            alt={`${product.name} — ${product.form} manufactured by Navkar Industries`}
             onError={() => setImgError(true)}
             loading="lazy"
+            decoding="async"
             style={{
               width: '100%',
               height: '100%',

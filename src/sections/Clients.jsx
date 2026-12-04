@@ -66,6 +66,7 @@ function ClientCard({ client }) {
           src={client.logo}
           alt={`${client.name} logo`}
           loading="lazy"
+          decoding="async"
           style={{
             maxWidth: '100%',
             maxHeight: '100%',

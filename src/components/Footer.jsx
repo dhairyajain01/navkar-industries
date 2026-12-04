@@ -78,6 +78,8 @@ export default function Footer() {
               <img
                 src="/logo.jpg"
                 alt="Navkar Industries Official Logo"
+                loading="lazy"
+                decoding="async"
                 style={{
                   height: '74px',
                   width: '74px',
