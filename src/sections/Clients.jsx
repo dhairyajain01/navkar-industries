@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
+import Reveal from '../components/Reveal';
 
 const clients = [
   // Recently added clients (shown first)
@@ -107,7 +108,7 @@ export default function Clients() {
     <section id="clients" style={{ backgroundColor: '#ffffff', padding: '80px 0' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
         {/* Section Header */}
-        <div className="section-header-compact" style={{ textAlign: 'center', marginBottom: '48px' }}>
+        <Reveal className="section-header-compact" style={{ textAlign: 'center', marginBottom: '48px' }}>
           <p
             style={{
               color: '#F28C16',
@@ -146,7 +147,7 @@ export default function Clients() {
             Navkar Industries supplies industrial mineral powders and granules to leading national and
             multinational manufacturers across paints, FMCG, ceramics, agriculture and construction.
           </p>
-        </div>
+        </Reveal>
 
         {/* Client logo wall */}
         <div

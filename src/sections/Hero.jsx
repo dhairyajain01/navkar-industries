@@ -53,6 +53,7 @@ export default function Hero() {
         <div style={{ maxWidth: '680px' }}>
           {/* Label */}
           <p
+            className="hero-fade-1"
             style={{
               fontFamily: 'var(--font-sans, Inter, sans-serif)',
               fontSize: '11px',
@@ -68,6 +69,7 @@ export default function Hero() {
 
           {/* Headline */}
           <h1
+            className="hero-fade-2"
             style={{
               fontFamily: 'var(--font-heading, Manrope, sans-serif)',
               fontWeight: 800,
@@ -87,6 +89,7 @@ export default function Hero() {
 
           {/* Subtext */}
           <p
+            className="hero-fade-3"
             style={{
               fontFamily: 'var(--font-sans, Inter, sans-serif)',
               fontSize: '17px',
@@ -103,7 +106,7 @@ export default function Hero() {
           </p>
 
           {/* CTA Buttons */}
-          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+          <div className="hero-fade-4" style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
             <a
               href="#products"
               onClick={handleExplore}

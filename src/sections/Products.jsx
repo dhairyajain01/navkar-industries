@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { FileText, CheckCircle2, X } from 'lucide-react';
 import { products } from '../data/products';
 import WhatsAppChoice from '../components/WhatsAppChoice';
+import Reveal from '../components/Reveal';
 
 function ProductModal({ product, onClose }) {
   useEffect(() => {
@@ -20,6 +21,7 @@ function ProductModal({ product, onClose }) {
 
   return (
     <div
+      className="modal-backdrop-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -40,6 +42,7 @@ function ProductModal({ product, onClose }) {
       }}
     >
       <div
+        className="modal-card-in"
         onClick={(e) => e.stopPropagation()}
         style={{
           backgroundColor: '#ffffff',
@@ -469,7 +472,7 @@ export default function Products() {
         }}
       >
         {/* Section header */}
-        <div className="section-header-compact" style={{ textAlign: 'center', marginBottom: '56px' }}>
+        <Reveal className="section-header-compact" style={{ textAlign: 'center', marginBottom: '56px' }}>
           <p
             style={{
               color: '#F28C16',
@@ -508,7 +511,7 @@ export default function Products() {
             Navkar Industries manufactures and supplies a comprehensive range of industrial
             mineral powders, granules and natural stone from our own processing facility.
           </p>
-        </div>
+        </Reveal>
 
         {/* Product grid with alignItems: start to prevent neighboring cards from stretching */}
         <div

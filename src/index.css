@@ -128,3 +128,121 @@ html, body {
     display: none !important;
   }
 }
+
+/* Minimal, formal corporate animations & transitions */
+@keyframes heroSettle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-fade-1 { animation: heroSettle 500ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+.hero-fade-2 { animation: heroSettle 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+.hero-fade-3 { animation: heroSettle 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
+.hero-fade-4 { animation: heroSettle 520ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.modal-backdrop-in {
+  animation: modalBackdropIn 180ms ease-out both;
+}
+
+.modal-card-in {
+  animation: modalCardIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-link-formal {
+  position: relative;
+}
+
+.nav-link-formal::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  background-color: #F28C16;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-formal:hover::after {
+  transform: scaleX(1);
+}
+
+.card-hover-formal {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 240ms ease !important;
+}
+
+.card-hover-formal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(23, 54, 106, 0.1) !important;
+  border-color: #17366A !important;
+}
+
+.img-zoom-formal {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-zoom-wrap:hover .img-zoom-formal {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-1,
+  .hero-fade-2,
+  .hero-fade-3,
+  .hero-fade-4,
+  .modal-backdrop-in,
+  .modal-card-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .card-hover-formal,
+  .img-zoom-formal,
+  .nav-link-formal::after {
+    transition: none !important;
+  }
+}

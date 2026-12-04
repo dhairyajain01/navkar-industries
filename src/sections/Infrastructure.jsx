@@ -1,4 +1,5 @@
 import { Factory, Package, Truck, ShieldCheck } from 'lucide-react';
+import Reveal from '../components/Reveal';
 
 const tiles = [
   {
@@ -82,17 +83,18 @@ export default function Infrastructure() {
           }}
         >
           {tiles.map(({ Icon, heading, text }, i) => (
-            <div
-              key={i}
-              className="infra-card"
-              style={{
-                backgroundColor: '#ffffff',
-                border: '1px solid #e8e8e8',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-                borderRadius: '4px',
-                padding: '32px 28px',
-              }}
-            >
+            <Reveal key={i} delay={i * 70}>
+              <div
+                className="infra-card card-hover-formal"
+                style={{
+                  backgroundColor: '#ffffff',
+                  border: '1px solid #e8e8e8',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+                  borderRadius: '4px',
+                  padding: '32px 28px',
+                  height: '100%',
+                }}
+              >
               <div
                 style={{
                   display: 'inline-flex',
@@ -130,7 +132,8 @@ export default function Infrastructure() {
               >
                 {text}
               </p>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

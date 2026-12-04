@@ -1,4 +1,5 @@
 import { Factory, Award } from 'lucide-react';
+import Reveal from '../components/Reveal';
 
 const highlights = [
   {
@@ -36,7 +37,7 @@ export default function About() {
           }}
         >
           {/* ── LEFT COLUMN ── */}
-          <div style={{ flex: '0 0 60%' }}>
+          <Reveal style={{ flex: '0 0 60%' }}>
             {/* Label */}
             <p
               style={{
@@ -153,12 +154,13 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* ── RIGHT COLUMN ── */}
-          <div style={{ position: 'relative' }}>
+          <Reveal delay={100} style={{ position: 'relative' }}>
             {/* Main image card */}
             <div
+              className="img-zoom-wrap"
               style={{
                 borderLeft: '4px solid #F28C16',
                 borderRadius: '4px',
@@ -169,7 +171,7 @@ export default function About() {
               <img
                 src="/plant-conveyors.webp"
                 alt="Navkar Industries mineral crushing and conveyor processing plant in Udaipur, Rajasthan"
-                className="about-plant-img"
+                className="about-plant-img img-zoom-formal"
                 loading="lazy"
                 decoding="async"
                 style={{
@@ -211,7 +213,7 @@ export default function About() {
                 Industrial Minerals
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,3 +1,5 @@
+import Reveal from '../components/Reveal';
+
 const milestones = [
   {
     year: '2009',
@@ -58,8 +60,8 @@ export default function Milestones() {
             {milestones.map((item, idx) => {
               const isLeft = idx % 2 === 0;
               return (
+                <Reveal key={idx} delay={idx * 70}>
                 <div
-                  key={idx}
                   className="relative flex flex-col md:flex-row items-start md:items-center gap-6"
                 >
                   {/* Left slot (desktop) */}
@@ -170,6 +172,7 @@ export default function Milestones() {
                     </div>
                   </div>
                 </div>
+                </Reveal>
               );
             })}
           </div>

@@ -121,6 +121,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
+              className="nav-link-formal"
               onClick={(e) => handleNavClick(e, link.href)}
               style={{
                 fontFamily: "'Inter', sans-serif",
@@ -181,6 +182,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
+              className="nav-link-formal"
               onClick={(e) => handleNavClick(e, link.href)}
               style={{
                 fontFamily: "'Inter', sans-serif",

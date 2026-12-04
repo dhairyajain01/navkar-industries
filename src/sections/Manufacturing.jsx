@@ -1,3 +1,5 @@
+import Reveal from '../components/Reveal';
+
 const blocks = [
   {
     image: '/hero-plant.webp',
@@ -62,30 +64,32 @@ export default function Manufacturing() {
         {/* Alternating blocks */}
         <div className="mfg-blocks" style={{ display: 'flex', flexDirection: 'column', gap: '72px' }}>
           {blocks.map((block, i) => (
-            <div
-              key={i}
-              className="mfg-block"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                gap: '48px',
-                alignItems: 'center',
-              }}
-            >
-              {/* Image */}
+            <Reveal key={i} delay={i * 60}>
               <div
+                className="mfg-block"
                 style={{
-                  order: block.imageLeft ? 0 : 1,
-                  borderRadius: '3px',
-                  overflow: 'hidden',
-                  aspectRatio: '4/3',
-                  backgroundColor: '#f3f4f6',
-                  border: '1px solid #e5e7eb',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                  gap: '48px',
+                  alignItems: 'center',
                 }}
               >
-                <img
-                  src={block.image}
-                  alt={block.alt}
+                {/* Image */}
+                <div
+                  className="img-zoom-wrap"
+                  style={{
+                    order: block.imageLeft ? 0 : 1,
+                    borderRadius: '3px',
+                    overflow: 'hidden',
+                    aspectRatio: '4/3',
+                    backgroundColor: '#f3f4f6',
+                    border: '1px solid #e5e7eb',
+                  }}
+                >
+                  <img
+                    src={block.image}
+                    alt={block.alt}
+                    className="img-zoom-formal"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -137,7 +141,8 @@ export default function Manufacturing() {
                   }}
                 />
               </div>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
