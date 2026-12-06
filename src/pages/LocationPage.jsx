@@ -127,7 +127,7 @@ export default function LocationPage() {
                 <Truck size={18} color="#08733D" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
                   <strong style={{ color: '#17366A', display: 'block' }}>Dispatch Coverage:</strong>
-                  25,000 MT monthly dispatch capacity across Rajasthan, Gujarat, Maharashtra, Delhi-NCR, and Pan-India via NH-48 / Goverdhan Vilas corridor.
+                  5,000 MT monthly dispatch capacity across Rajasthan, Gujarat, Maharashtra, Delhi-NCR, and Pan-India via NH-48 / Goverdhan Vilas corridor.
                 </div>
               </div>
             </div>

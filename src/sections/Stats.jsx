@@ -12,7 +12,7 @@ const stats = [
   },
   {
     icon: TrendingUp,
-    target: 25000,
+    target: 5000,
     suffix: ' MT',
     label: 'Monthly Dispatch Volume',
     note: 'Continuous bulk supply capacity across India',

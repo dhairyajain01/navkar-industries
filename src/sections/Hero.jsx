@@ -5,7 +5,7 @@ import { navigateTo } from '../utils/seo';
 const BG_IMAGE_URL = '/hero-plant.webp';
 
 const HERO_METRICS = [
-  { Icon: TrendingUp, value: '25,000 MT', label: 'Monthly Dispatch Capacity' },
+  { Icon: TrendingUp, value: '5,000 MT', label: 'Monthly Dispatch Capacity' },
   { Icon: Factory, value: '20+ Units', label: 'Mines & Milling Plants' },
   { Icon: Users, value: '200+ Clients', label: 'National & MNC Buyers' },
   { Icon: Truck, value: 'Pan-India', label: 'Direct Udaipur Logistics' },
