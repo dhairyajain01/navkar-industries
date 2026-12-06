@@ -1,5 +1,6 @@
-import { Factory, Award } from 'lucide-react';
+import { Factory, Award, Building2 } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import { COMPANY_INFO } from '../data/products';
 
 const highlights = [
   {
@@ -99,6 +100,59 @@ export default function About() {
               >
                 From soapstone and dolomite to calcite, quartz, and specialized industrial minerals, we fulfill large-scale commercial contracts for paints, ceramics, FMCG, plastics, rubber, construction, and agriculture nationwide.
               </p>
+            </div>
+
+            {/* Group Firms Architectural Badges */}
+            <div style={{ marginTop: '24px' }}>
+              <p
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  color: '#17366A',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.1em',
+                  fontFamily: "'Inter', sans-serif",
+                  marginBottom: '10px',
+                }}
+              >
+                Associated Group Firms
+              </p>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: '10px',
+                }}
+              >
+                {COMPANY_INFO.groupFirms.map((firm) => (
+                  <div
+                    key={firm}
+                    className="card-hover-formal"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '10px 12px',
+                      backgroundColor: '#F8F7F4',
+                      border: '1px solid #e5e7eb',
+                      borderLeft: '3px solid #F28C16',
+                      borderRadius: '3px',
+                    }}
+                  >
+                    <Building2 size={15} color="#17366A" style={{ flexShrink: 0 }} />
+                    <span
+                      style={{
+                        fontFamily: "'Manrope', sans-serif",
+                        fontSize: '13px',
+                        fontWeight: 700,
+                        color: '#17366A',
+                      }}
+                    >
+                      {firm}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Highlights */}
