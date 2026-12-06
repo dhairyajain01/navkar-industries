@@ -17,6 +17,7 @@ export default function LocationPage() {
   return (
     <article style={{ backgroundColor: '#F8F7F4', paddingTop: '88px' }}>
       <header
+        className="mobile-page-header"
         style={{
           backgroundColor: '#17366A',
           color: '#ffffff',
@@ -70,12 +71,13 @@ export default function LocationPage() {
         </div>
       </header>
 
-      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '48px 24px 64px' }}>
+      <div className="mobile-page-body" style={{ maxWidth: '1160px', margin: '0 auto', padding: '48px 24px 64px' }}>
         {/* NAP & Plant Images */}
         <section
+          className="mobile-card-pad"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '28px',
             backgroundColor: '#ffffff',
             border: '1px solid #e5e7eb',

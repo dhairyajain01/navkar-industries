@@ -40,6 +40,7 @@ export default function ProductPage({ product }) {
     <article style={{ backgroundColor: '#F8F7F4', paddingTop: '88px' }}>
       {/* Breadcrumb & Hero Header */}
       <header
+        className="mobile-page-header"
         style={{
           backgroundColor: '#17366A',
           color: '#ffffff',
@@ -159,13 +160,14 @@ export default function ProductPage({ product }) {
       </header>
 
       {/* Main Content */}
-      <div style={{ maxWidth: '1160px', margin: '0 auto', padding: '48px 24px 64px' }}>
+      <div className="mobile-page-body" style={{ maxWidth: '1160px', margin: '0 auto', padding: '48px 24px 64px' }}>
         {/* Product Overview + Image */}
         <section
+          className="mobile-card-pad"
           aria-labelledby="overview-heading"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '36px',
             alignItems: 'start',
             backgroundColor: '#ffffff',
@@ -267,7 +269,7 @@ export default function ProductPage({ product }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '24px',
             marginBottom: '36px',
           }}

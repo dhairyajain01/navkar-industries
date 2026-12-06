@@ -59,7 +59,7 @@ export default function Presence() {
         <div className="flex flex-col lg:flex-row gap-8 items-stretch">
           {/* Schematic India silhouette with industrial styling */}
           <div
-            className="flex-shrink-0 w-full lg:w-1/2 flex flex-col justify-center items-center p-8 border"
+            className="flex-shrink-0 w-full lg:w-1/2 flex flex-col justify-center items-center p-5 md:p-8 border"
             style={{
               backgroundColor: '#ffffff',
               borderColor: '#e8e8e8',

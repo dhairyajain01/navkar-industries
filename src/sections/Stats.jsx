@@ -119,7 +119,7 @@ export default function Stats() {
           {stats.map(({ icon: Icon, target, suffix, label, note }, i) => (
             <Reveal key={label} delay={i * 70}>
               <div
-                className="relative flex flex-col items-center text-center p-8 h-full stat-card-formal"
+                className="relative flex flex-col items-center text-center p-4 sm:p-8 h-full stat-card-formal"
                 style={{
                   backgroundColor: 'rgba(255,255,255,0.04)',
                   border: '1px solid rgba(255,255,255,0.1)',

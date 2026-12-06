@@ -73,7 +73,7 @@ export default function Hero() {
             style={{
               fontFamily: 'var(--font-heading, Manrope, sans-serif)',
               fontWeight: 800,
-              fontSize: 'clamp(48px, 6vw, 72px)',
+              fontSize: 'clamp(34px, 6vw, 72px)',
               lineHeight: 1.08,
               color: '#ffffff',
               margin: 0,

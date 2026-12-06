@@ -562,6 +562,7 @@ export default function Products() {
 
         {/* Industry Application Filter Tabs */}
         <div
+          className="mobile-product-filters"
           role="tablist"
           aria-label="Filter minerals by target industry"
           style={{
@@ -608,7 +609,7 @@ export default function Products() {
           className={showAllMobile || activeFilter !== 'all' ? '' : 'products-collapsed'}
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
             gap: '24px',
             alignItems: 'stretch', // all cards compact and equal height
           }}
