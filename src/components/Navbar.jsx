@@ -70,10 +70,12 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 50,
-        backgroundColor: '#ffffff',
+        backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.92)' : '#ffffff',
+        backdropFilter: scrolled ? 'blur(12px)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
         borderBottom: '1px solid #e8e8e8',
-        boxShadow: scrolled ? '0 3px 16px rgba(0,0,0,0.09)' : 'none',
-        transition: 'box-shadow 0.3s ease',
+        boxShadow: scrolled ? '0 4px 20px rgba(23,54,106,0.08)' : 'none',
+        transition: 'box-shadow 0.3s ease, background-color 0.3s ease',
       }}
     >
       <div

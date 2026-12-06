@@ -1,5 +1,14 @@
+import { useState } from 'react';
 import { MapPin, Truck, Factory, ShieldCheck } from 'lucide-react';
 import Reveal from '../components/Reveal';
+
+const CORRIDORS = [
+  { id: 'udaipur', label: 'Udaipur (HQ)', cx: 170, cy: 190, detail: 'Manufacturing Plants, Lab & Bulk Dispatch Hub (5,000 MT/month)' },
+  { id: 'gujarat', label: 'Gujarat', cx: 120, cy: 160, detail: 'Morbi Ceramics, Paints, Chemicals & Bathware Supply Corridor' },
+  { id: 'maharashtra', label: 'Maharashtra', cx: 100, cy: 220, detail: 'Paints, Plastics, Masterbatches & Construction Hubs' },
+  { id: 'north', label: 'Delhi-NCR & North', cx: 150, cy: 90, detail: 'Direct NH-48 Freight to Delhi-NCR, Haryana & Punjab' },
+  { id: 'south', label: 'South & Central', cx: 190, cy: 300, detail: 'Scheduled Multi-Axle & Jumbo Bag Industrial Contracts' },
+];
 
 const highlights = [
   {
@@ -25,6 +34,8 @@ const highlights = [
 ];
 
 export default function Presence() {
+  const [activeCorridor, setActiveCorridor] = useState(CORRIDORS[0]);
+
   return (
     <section
       id="presence"
@@ -162,9 +173,18 @@ export default function Presence() {
                 [260, 230],
                 [100, 220],
                 [190, 300],
-              ].map(([cx, cy], i) => (
-                <circle key={i} cx={cx} cy={cy} r="4" fill="#17366A" />
-              ))}
+              ].map(([cx, cy], i) => {
+                const isSelected = activeCorridor.cx === cx && activeCorridor.cy === cy;
+                return (
+                  <circle
+                    key={i}
+                    cx={cx}
+                    cy={cy}
+                    r={isSelected ? '6.5' : '4'}
+                    fill={isSelected ? '#08733D' : '#17366A'}
+                  />
+                );
+              })}
 
               {/* Center label */}
               <text
@@ -180,15 +200,46 @@ export default function Presence() {
                 SUPPLY NETWORK
               </text>
             </svg>
+
+            {/* Interactive Corridor Pills */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px', marginTop: '12px' }}>
+              {CORRIDORS.map((c) => {
+                const active = activeCorridor.id === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setActiveCorridor(c)}
+                    style={{
+                      padding: '5px 10px',
+                      fontSize: '11.5px',
+                      fontWeight: 600,
+                      fontFamily: "'Inter', sans-serif",
+                      borderRadius: '2px',
+                      cursor: 'pointer',
+                      border: `1px solid ${active ? '#17366A' : '#dcdad3'}`,
+                      backgroundColor: active ? '#17366A' : '#F8F7F4',
+                      color: active ? '#ffffff' : '#55565A',
+                      transition: 'all 160ms ease',
+                    }}
+                  >
+                    {c.label}
+                  </button>
+                );
+              })}
+            </div>
+
             <p
               style={{
-                fontSize: '12px',
-                color: '#55565A',
+                fontSize: '12.5px',
+                color: '#17366A',
+                fontWeight: 600,
                 fontFamily: "'Inter', sans-serif",
-                marginTop: '12px',
+                marginTop: '10px',
+                textAlign: 'center',
               }}
             >
-              Pan-India dispatch network connecting our production center to regional hubs
+              {activeCorridor.detail}
             </p>
           </div>
 

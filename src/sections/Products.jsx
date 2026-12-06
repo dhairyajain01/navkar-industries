@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FileText, CheckCircle2, X } from 'lucide-react';
+import { FileText, CheckCircle2, X, Search } from 'lucide-react';
 import { products } from '../data/products';
 import WhatsAppChoice from '../components/WhatsAppChoice';
 import Reveal from '../components/Reveal';
@@ -259,17 +259,15 @@ function ProductCard({ product, onOpenModal }) {
 
   return (
     <div
+      className="card-hover-formal"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
         backgroundColor: '#ffffff',
         border: `1px solid ${hovered ? '#17366A' : '#e5e7eb'}`,
-        borderRadius: '3px',
+        borderRadius: '4px',
         overflow: 'hidden',
-        boxShadow: hovered
-          ? '0 6px 18px rgba(23,54,106,0.1)'
-          : '0 1px 3px rgba(0,0,0,0.04)',
-        transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+        boxShadow: '0 2px 6px rgba(0,0,0,0.04)',
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
@@ -497,14 +495,23 @@ export default function Products() {
   const [modalProduct, setModalProduct] = useState(null);
   const [showAllMobile, setShowAllMobile] = useState(false);
   const [activeFilter, setActiveFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const currentFilter = INDUSTRY_FILTERS.find((f) => f.key === activeFilter) || INDUSTRY_FILTERS[0];
-  const filteredProducts =
-    activeFilter === 'all'
-      ? products
-      : products.filter((p) =>
-          currentFilter.match.some((kw) => p.primaryIndustries.toLowerCase().includes(kw.toLowerCase()))
-        );
+  const q = searchQuery.trim().toLowerCase();
+  const filteredProducts = products.filter((p) => {
+    const matchesTab =
+      activeFilter === 'all' ||
+      currentFilter.match.some((kw) => p.primaryIndustries.toLowerCase().includes(kw.toLowerCase()));
+    if (!matchesTab) return false;
+    if (!q) return true;
+    return (
+      p.name.toLowerCase().includes(q) ||
+      p.form.toLowerCase().includes(q) ||
+      p.primaryIndustries.toLowerCase().includes(q) ||
+      p.shortDescription.toLowerCase().includes(q)
+    );
+  });
 
   return (
     <section
@@ -560,6 +567,58 @@ export default function Products() {
           </p>
         </Reveal>
 
+        {/* Instant Search + Result Count */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '12px',
+            marginBottom: '18px',
+          }}
+        >
+          <div style={{ position: 'relative', width: '100%', maxWidth: '380px' }}>
+            <Search
+              size={16}
+              color="#55565A"
+              style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search mineral or industry (e.g. paint, silica, ceramic)..."
+              aria-label="Search industrial minerals"
+              style={{
+                width: '100%',
+                padding: '10px 14px 10px 38px',
+                borderRadius: '3px',
+                border: '1px solid #d7d4cc',
+                backgroundColor: '#ffffff',
+                fontSize: '13.5px',
+                fontFamily: "'Inter', sans-serif",
+                color: '#17366A',
+                outline: 'none',
+              }}
+            />
+          </div>
+          <span
+            style={{
+              fontSize: '12px',
+              fontWeight: 600,
+              color: '#55565A',
+              backgroundColor: '#ffffff',
+              border: '1px solid #e5e7eb',
+              padding: '7px 12px',
+              borderRadius: '2px',
+              fontFamily: "'Inter', sans-serif",
+            }}
+          >
+            Showing {filteredProducts.length} of {products.length} minerals
+          </span>
+        </div>
+
         {/* Industry Application Filter Tabs */}
         <div
           className="mobile-product-filters"
@@ -605,9 +664,43 @@ export default function Products() {
         </div>
 
         {/* Product grid */}
+        {filteredProducts.length === 0 ? (
+          <div
+            style={{
+              textAlign: 'center',
+              backgroundColor: '#ffffff',
+              border: '1px solid #e5e7eb',
+              borderRadius: '4px',
+              padding: '36px 20px',
+            }}
+          >
+            <p style={{ fontFamily: "'Manrope', sans-serif", fontSize: '16px', fontWeight: 700, color: '#17366A', marginBottom: '10px' }}>
+              No minerals match "{searchQuery}"
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveFilter('all');
+              }}
+              style={{
+                backgroundColor: '#17366A',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '2px',
+                padding: '8px 18px',
+                fontSize: '13px',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
         <div
-          key={activeFilter}
-          className={`filter-grid-animate${showAllMobile || activeFilter !== 'all' ? '' : ' products-collapsed'}`}
+          key={`${activeFilter}-${q}`}
+          className={`filter-grid-animate${showAllMobile || activeFilter !== 'all' || q ? '' : ' products-collapsed'}`}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
@@ -623,9 +716,10 @@ export default function Products() {
             />
           ))}
         </div>
+        )}
 
-        {/* Mobile Show All / Less toggle (only when showing All Minerals) */}
-        {activeFilter === 'all' && (
+        {/* Mobile Show All / Less toggle (only when showing All Minerals without search) */}
+        {activeFilter === 'all' && !q && (
           <div className="mobile-show-toggle" style={{ justifyContent: 'center', marginTop: '20px' }}>
             <button
               type="button"

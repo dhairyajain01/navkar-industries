@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { X, Hand, FileText, ChevronRight } from 'lucide-react'
+import { X, Hand, FileText, ChevronRight, ArrowUp } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
 import { buildWhatsAppLink, buildWhatsAppGreetingLink } from '../data/products'
 
@@ -47,7 +47,18 @@ const OPTIONS = [
 
 export default function WhatsAppFloat() {
   const [open, setOpen] = useState(false)
+  const [showTop, setShowTop] = useState(false)
   const wrapperRef = useRef(null)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 450
+      setShowTop((prev) => (prev !== next ? next : prev))
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -172,30 +183,55 @@ export default function WhatsAppFloat() {
           </div>
         )}
 
-        <button
-          type="button"
-          className={`wa-float-btn${open ? ' open' : ''}`}
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Open WhatsApp chat options"
-          aria-expanded={open}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '54px',
-            height: '54px',
-            borderRadius: '50%',
-            border: 'none',
-            cursor: 'pointer',
-            backgroundColor: '#25D366',
-            color: '#ffffff',
-            boxShadow: '0 4px 16px rgba(37,211,102,0.35)',
-            flexShrink: 0,
-            transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-          }}
-        >
-          {open ? <X size={26} /> : <WhatsAppIcon size={32} color="#ffffff" />}
-        </button>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+          {showTop && !open && (
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Scroll back to top"
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '50%',
+                border: '1px solid #d1d5db',
+                backgroundColor: '#ffffff',
+                color: '#17366A',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
+                transition: 'transform 0.2s ease, background-color 0.2s ease',
+              }}
+            >
+              <ArrowUp size={18} />
+            </button>
+          )}
+          <button
+            type="button"
+            className={`wa-float-btn${open ? ' open' : ''}`}
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Open WhatsApp chat options"
+            aria-expanded={open}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '54px',
+              height: '54px',
+              borderRadius: '50%',
+              border: 'none',
+              cursor: 'pointer',
+              backgroundColor: '#25D366',
+              color: '#ffffff',
+              boxShadow: '0 4px 16px rgba(37,211,102,0.35)',
+              flexShrink: 0,
+              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+            }}
+          >
+            {open ? <X size={26} /> : <WhatsAppIcon size={32} color="#ffffff" />}
+          </button>
+        </div>
       </div>
     </>
   )
