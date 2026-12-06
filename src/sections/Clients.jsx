@@ -149,6 +149,46 @@ export default function Clients() {
           </p>
         </Reveal>
 
+        {/* Animated Client Logo Marquee Strip */}
+        <div
+          className="clients-marquee-wrap"
+          aria-hidden="true"
+          style={{
+            marginBottom: '32px',
+            padding: '14px 0',
+            backgroundColor: '#F8F7F4',
+            borderTop: '1px solid #eceae4',
+            borderBottom: '1px solid #eceae4',
+          }}
+        >
+          <div className="clients-marquee-track">
+            {[...clients.slice(0, 14), ...clients.slice(0, 14)].map((c, idx) => (
+              <div
+                key={`${c.name}-${idx}`}
+                style={{
+                  backgroundColor: '#ffffff',
+                  border: '1px solid #e5e7eb',
+                  borderRadius: '3px',
+                  padding: '8px 16px',
+                  height: '56px',
+                  minWidth: '130px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <img
+                  src={c.logo}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  style={{ maxHeight: '38px', maxWidth: '100px', objectFit: 'contain' }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Client logo wall */}
         <div
           className={`clients-grid${showAllMobile ? '' : ' clients-collapsed'}`}

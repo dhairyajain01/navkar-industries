@@ -606,7 +606,8 @@ export default function Products() {
 
         {/* Product grid */}
         <div
-          className={showAllMobile || activeFilter !== 'all' ? '' : 'products-collapsed'}
+          key={activeFilter}
+          className={`filter-grid-animate${showAllMobile || activeFilter !== 'all' ? '' : ' products-collapsed'}`}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
